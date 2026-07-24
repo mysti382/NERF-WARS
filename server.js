@@ -14,6 +14,11 @@ app.use(express.json());
 // Serve static files
 app.use(express.static(path.join(__dirname)));
 
+// Serve index.html for root path
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
 // In-memory database (replace with MongoDB/PostgreSQL for production)
 const users = {};
 const admins = new Set();
