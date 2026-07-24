@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NERF WARS - Shooting & Modding Game</title>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        #game-container {
+            width: 100%;
+            max-width: 1200px;
+        }
+        #ui-panel {
+            background: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .stat-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #aaa;
+            text-transform: uppercase;
+        }
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #00ff00;
+        }
+        .mod-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .mod-button:hover {
+            background: #764ba2;
+        }
+        .mod-button:active {
+            transform: scale(0.95);
+        }
+        #mod-panel {
+            background: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+        .mod-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .mod-item {
+            background: rgba(102, 126, 234, 0.3);
+            border: 2px solid #667eea;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .mod-item:hover {
+            background: rgba(102, 126, 234, 0.6);
+            transform: scale(1.05);
+        }
+        .mod-item.active {
+            background: #667eea;
+            border-color: #00ff00;
+        }
+        .mod-name {
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .mod-desc {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+        .instructions {
+            background: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <div id="ui-panel">
+            <div class="stat-group">
+                <div class="stat">
+                    <div class="stat-label">Score</div>
+                    <div class="stat-value" id="score">0</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Ammo</div>
+                    <div class="stat-value" id="ammo">30</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Accuracy</div>
+                    <div class="stat-value" id="accuracy">0%</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Blaster Damage</div>
+                    <div class="stat-value" id="damage">10</div>
+                </div>
+            </div>
+            <button class="mod-button" id="mod-toggle">⚙️ MODIFY BLASTER</button>
+        </div>
+
+        <div id="mod-panel">
+            <h3>🔧 Blaster Modifications</h3>
+            <div class="mod-grid" id="mod-grid"></div>
+        </div>
+
+        <div id="phaser-game"></div>
+
+        <div class="instructions">
+            <strong>🎮 How to Play:</strong><br>
+            • <strong>Click</strong> to shoot darts at targets<br>
+            • <strong>⚙️ Modify Blaster</strong> to upgrade damage, rate of fire, and ammo capacity<br>
+            • <strong>Hit targets</strong> to gain points and ammo refills<br>
+            • <strong>W/A/S/D</strong> to move your blaster around the arena
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
